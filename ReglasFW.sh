@@ -4,11 +4,6 @@ EXTIF="enp0s3"
 INTIF="enp0s8"
 DMZIF="enp0s9"
 
-#IPBASTION="192.168.1.200"
-#IPLAMPIAO="10.10.10.151"
-#IPCLIENTE="10.10.10.150"
-#REDINTERNA="10.10.10.0/24"
-
 #-----------------------------------------------------------------------------------------
 
 # REGLAS POR DEFECTO
@@ -39,7 +34,7 @@ $IPTABLES -A FORWARD -i enp0s3 -p tcp --dport 10000 -j ACCEPT
 $IPTABLES -A PREROUTING -t nat -p tcp --dport 10000 -j DNAT --to 192.168.1.200:10000
 
 $IPTABLES -A FORWARD -i enp0s3 -p tcp --dport 22 -j ACCEPT
-#$IPTABLES -A PREROUTING -t nat -p tcp --dport 22 -j DNAT --to 73.210.200.150:22
+$IPTABLES -A PREROUTING -t nat -p tcp --dport 22 -j DNAT --to 73.210.200.150:22
 
 $IPTABLES -A FORWARD -i enp0s3 -p tcp --dport 80 -j ACCEPT
 $IPTABLES -A PREROUTING -t nat -p tcp --dport 80 -j DNAT --to 73.210.200.150:80
